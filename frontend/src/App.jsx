@@ -9,6 +9,8 @@ import {
 import { Routes, Route, NavLink, useLocation } from "react-router-dom";
 import { API_BASE_URL, apiEndpoints } from "./api.js";
 import FilesView from "./filesManagents/FilesView.jsx";
+import UploadFiles from "./filesManagents/UploadFiles.jsx";
+import FilePreview from "./filesManagents/FilePreview.jsx";
 import PromptsView from "./promptManagements/PromptsView.jsx";
 import SystemView from "./systemEVA/SystemView.jsx";
 import ModelsView from "./modelsEVA/ModelsView.jsx";
@@ -65,6 +67,7 @@ const navItems = [
 
 function App() {
   const location = useLocation();
+  // useMemo函数的使用方式。如果[location.pathname]没有
   const activeItem = useMemo(() => {
     return navItems.find((item) => item.path === location.pathname) || navItems[0];
   }, [location.pathname]);
@@ -124,6 +127,8 @@ function App() {
                 />
               );
             })}
+            <Route path="/upload" element={<UploadFiles />} />
+            <Route path="/files/preview/:id" element={<FilePreview />} />
           </Routes>
         </div>
       </section>
