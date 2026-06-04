@@ -23,9 +23,23 @@ export async function requestJson(path, options = {}) {
   }
 
   return response.json();
-
-
-
 }
+
+export async function fetchEvaluationFiles(filters = {}) {
+  const query = new URLSearchParams();
+  if (filters.filename) query.append("filename", filters.filename);
+  if (filters.file_type) query.append("file_type", filters.file_type);
+  if (filters.owner) query.append("owner", filters.owner);
+  if (filters.eval_type) query.append("eval_type", filters.eval_type);
+  if (filters.page) query.append("page", filters.page);
+  if (filters.limit) query.append("limit", filters.limit);
+
+  return requestJson(`/evaluation-files?${query.toString()}`);
+}
+
+export function getDownloadUrl(id) {
+  return `${apiEndpoints.evaluationFiles}/${id}/download`;
+}
+
 
 
