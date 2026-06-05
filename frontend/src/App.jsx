@@ -17,6 +17,8 @@ import ModelsView from "./modelsEVA/ModelsView.jsx";
 import ScoresView from "./scoreAnalysis/ScoresView.jsx";
 import "./styles/index.css";
 
+import webIcon from "../assets/webIcon.png";
+
 const navItems = [
   {
     id: "files",    // 唯一标识符
@@ -76,7 +78,7 @@ function App() {
     <main className="app-frame" >
       <aside className="sidebar">
         <section className="profile" >
-          <img src="../assets/webIcon.png" alt="agecMascot" />
+          <img src={webIcon} alt="agecMascot" />
         </section>
 
         <nav className="navigation" >

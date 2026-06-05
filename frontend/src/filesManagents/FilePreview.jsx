@@ -26,7 +26,6 @@ function FilePreview() {
         if (data.headers) {
           data.headers.forEach((h, i) => {
             if (i === 0) initialWidths[i] = 80;   // 序号
-            else if (h.includes("评分")) initialWidths[i] = 100; // 评分
             else initialWidths[i] = 220; // 默认大文本列宽度
           });
         }
@@ -152,12 +151,6 @@ function FilePreview() {
             </a>
           </div>
         </div>
-      </div>
-
-      {/* 预览提示信息 */}
-      <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "var(--muted)", fontSize: "12px", fontWeight: "700" }}>
-        <AlertCircle size={14} />
-        <span>当前为文件预览模式，仅展示前 20 行数据。如需查看完整文件内容，请点击上方“下载文件”按钮。</span>
       </div>
 
       {/* 预览表格区域 */}

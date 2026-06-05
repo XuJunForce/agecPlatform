@@ -1,45 +1,61 @@
-# Byte-compiled / optimized / DLL files
+# =========================
+# Python
+# =========================
+
 __pycache__/
 *.py[cod]
 *$py.class
 
-# Environments
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-.venv
-env/
-venv/
-ENV/
-
-# Node.js / Frontend dependencies & builds
-node_modules/
-dist/
-/frontend/node_modules/
-/frontend/dist/
-
-# OS-specific files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-
-# IDEs (PyCharm / VSCode)
-.idea/
-.vscode/
-*.swp
-*.swo
-
-# Python test / cache files
 .pytest_cache/
 .mypy_cache/
 .coverage
 htmlcov/
 
-# AI Product
-docs
+# =========================
+# Virtual Environment
+# =========================
+
+.venv/
+venv/
+env/
+ENV/
+
+# =========================
+# Environment Variables
+# =========================
+
+.env
+.env.*
+
+# =========================
+# Frontend
+# =========================
+
+node_modules/
+dist/
+frontend/dist/
+
+# =========================
+# Temporary Files
+# =========================
+
+tmp/
+*.log
+
+# =========================
+# IDE
+# =========================
+
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# =========================
+# macOS
+# =========================
+
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
