@@ -33,6 +33,9 @@ class FilesAbstract(SQLModel, table=True):
     # 文件行数
     row_num:int
 
+    # MinIO 中的实际对象名称
+    minio_object_name: str = Field(max_length=256)
+
     # 文件上传时间
     upload_time: datetime = Field(default_factory=lambda: datetime.now())
 

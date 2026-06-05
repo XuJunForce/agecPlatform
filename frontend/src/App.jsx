@@ -15,7 +15,7 @@ import PromptsView from "./promptManagements/PromptsView.jsx";
 import SystemView from "./systemEVA/SystemView.jsx";
 import ModelsView from "./modelsEVA/ModelsView.jsx";
 import ScoresView from "./scoreAnalysis/ScoresView.jsx";
-import "./styles.css";
+import "./styles/index.css";
 
 const navItems = [
   {
@@ -96,7 +96,7 @@ function App() {
         </nav>
       </aside>
 
-      <section className="main-panel" >
+      <section className="main-panel" aria-label="主内容区域">
         <div className="workspace-body">
           <Routes>
             {navItems.map((item) => {
@@ -119,7 +119,6 @@ function App() {
 }
 
 export default App;
-
 
 
 

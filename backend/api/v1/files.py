@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile, File
-from services.fileStream import upload_file_bucket
+from services.fileStream import upload_file_bucket, client, get_table_data
+from fastapi.responses import StreamingResponse
 from models.filesAbstract import FilesAbstract, EvalType
 from services.dbOperate import db_get_session
 from sqlmodel import Session, select, func
@@ -48,7 +49,7 @@ async def upload_file(
 
         # 4. 上传到 MINIO 存储桶中
         try:
-            upload_file_bucket(bucket_name, object_name, file_type, local_file_path)
+            final_object_name = upload_file_bucket(bucket_name, object_name, file_type, local_file_path)
         finally:
             # 无论上传成功还是失败，均删除本地临时文件，防止磁盘堆积
             if os.path.exists(local_file_path):
@@ -79,7 +80,8 @@ async def upload_file(
             owner="xujunfeng",  # 默认绑定当前登录用户
             file_size=file_size,
             eva_type=eval_type,
-            row_num=row_num
+            row_num=row_num,
+            minio_object_name=final_object_name
         )
 
         # 7. 执行插入与提交
@@ -90,6 +92,7 @@ async def upload_file(
         return {
             "id": db_file.id,
             "filename": db_file.filename,
+            "minio_object_name": db_file.minio_object_name,
             "upload_time": db_file.upload_time,
             "status": "success"
         }
@@ -97,6 +100,14 @@ async def upload_file(
         session.rollback()
         raise HTTPException(status_code=500, detail=str(e))
 
+
+
+@router.get("/get-table-data")
+async def read_table_data(
+        file_id: int,
+        session: Session = Depends(db_get_session)
+):
+    return get_table_data(file_id, session)
 
 
 # 分页与筛选查询接口

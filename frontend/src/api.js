@@ -36,8 +36,23 @@ export async function fetchEvaluationFiles(filters = {}) {
   return requestJson(`/getFileAbstracts?${query.toString()}`);
 }
 
+// 获取预览数据
+export async function getTablesData(filters = {}) {
+  const query = new URLSearchParams();
+  const id = filters.id || filters.file_id;
+  if (id) query.append("file_id", id);
+  return requestJson(`/get-table-data?${query.toString()}`);
+}
+
+// 暂未实现
 export function getDownloadUrl(id) {
   return `${apiEndpoints.evaluationFiles}/${id}/download`;
+}
+
+export async function deleteEvaluationFile(fileId) {
+  return requestJson(`/deleteFile?file_id=${fileId}`, {
+    method: "DELETE",
+  });
 }
 
 
