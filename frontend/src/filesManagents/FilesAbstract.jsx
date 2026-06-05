@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Upload, AlertCircle, Loader } from "lucide-react";
-import { fetchEvaluationFiles } from "../api";
+import { fetchEvaluationFiles, deleteEvaluationFile } from "../api";
 import FilesTable from "./FilesTable";
 
 function FilesView() {
@@ -19,6 +19,7 @@ function FilesView() {
   const [files, setFiles] = useState([]); // 用于保存后端的文件列表数据
   const [totalPages, setTotalPages] = useState(1);
   const [total, setTotal] = useState(0);
+  const [refreshKey, setRefreshKey] = useState(0);
 
   // 请求生命周期状态
   const [loading, setLoading] = useState(false);
@@ -77,7 +78,7 @@ function FilesView() {
     return () => {
       isMounted = false;
     };
-  }, [debouncedFilters, page, limit]);
+  }, [debouncedFilters, page, limit, refreshKey]);
 
   // 文件大小格式化
   const formatSize = (bytes) => {
@@ -86,6 +87,22 @@ function FilesView() {
     const sizes = ["B", "KB", "MB", "GB"];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
+  };
+
+  const handleDelete = async (fileId, filename) => {
+    if (window.confirm(`确定要删除文件 "${filename}" 吗？`)) {
+      try {
+        const response = await deleteEvaluationFile(fileId);
+        if (response.status === "success") {
+          alert(`文件 "${filename}" 删除成功`);
+          setRefreshKey((prev) => prev + 1);
+        } else {
+          alert(response.message || "删除失败");
+        }
+      } catch (err) {
+        alert(`删除失败: ${err.message}`);
+      }
+    }
   };
 
   return (
@@ -197,6 +214,7 @@ function FilesView() {
             <FilesTable
               files={files}
               onPreview={(id) => navigate(`/files/preview/${id}`)}
+              onDelete={handleDelete}
               formatSize={formatSize}
             />
 
