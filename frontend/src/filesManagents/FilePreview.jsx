@@ -143,8 +143,7 @@ function FilePreview() {
             <a
               href={getDownloadUrl(fileInfo.id)}
               className="pagination-btn"
-              target="_blank"
-              rel="noopener noreferrer"
+              download={fileInfo.filename}
               style={{ display: "inline-flex", alignItems: "center", gap: "8px", height: "38px", padding: "0 16px" }}
             >
               <Download size={16} /> 下载文件

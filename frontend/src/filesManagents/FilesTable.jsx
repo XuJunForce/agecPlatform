@@ -43,8 +43,7 @@ function FilesTable({ files, onPreview, onDelete, formatSize }) {
                   href={getDownloadUrl(file.id)}
                   className="action-btn"
                   title="下载"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  download={file.filename}
                   aria-label={`下载文件 ${file.filename}`}
                 >
                   <Download size={18} />

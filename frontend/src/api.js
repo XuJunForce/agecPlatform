@@ -44,9 +44,9 @@ export async function getTablesData(filters = {}) {
   return requestJson(`/get-table-data?${query.toString()}`);
 }
 
-// 暂未实现
+
 export function getDownloadUrl(id) {
-  return `${apiEndpoints.evaluationFiles}/${id}/download`;
+  return `${API_BASE_URL}/download?file_id=${id}`;
 }
 
 export async function deleteEvaluationFile(fileId) {
@@ -54,6 +54,31 @@ export async function deleteEvaluationFile(fileId) {
     method: "DELETE",
   });
 }
+
+export async function uploadEvaluationFile(file, filename, fileSuffix, evalType) {
+  const formData = new FormData();
+  formData.append("file", file);
+
+  const query = new URLSearchParams({
+    bucket_name: "eva-files",
+    object_name: filename,
+    file_type: fileSuffix,
+    eval_type: evalType
+  });
+
+  const response = await fetch(`${API_BASE_URL}/upload?${query.toString()}`, {
+    method: "POST",
+    body: formData,
+  });
+
+  if (!response.ok) {
+    const errData = await response.json().catch(() => ({}));
+    throw new Error(errData.detail || `上传失败: ${response.statusText}`);
+  }
+
+  return response.json();
+}
+
 
 
 

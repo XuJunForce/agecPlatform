@@ -4,6 +4,9 @@ from minio import Minio
 from minio.error import S3Error
 from os import getenv
 from sqlmodel import Session,select
+from starlette.responses import StreamingResponse
+from fastapi.responses import StreamingResponse
+import urllib.parse
 from services.dbOperate import db_get_session
 from fastapi import Depends, HTTPException
 from models.filesAbstract import FilesAbstract
@@ -152,9 +155,38 @@ def delete_file(
 
     return result.filename
 
-# 未完全实现
-def download_file(object_name, local_file_path=""):
-    client.fget_object(bucket_name, object_name, local_file_path)
+# 文件下载功能，通过后端返回文件流，前端下载
+def download_file(
+        file_id: int,
+        session: Session
+):
+    bucket_name = "eva-files"
+    statement = select(FilesAbstract).where(FilesAbstract.id == file_id)
+    result = session.exec(statement).one_or_none()
+    if not result:
+        raise HTTPException(status_code=500, detail="无法找到资源")
+
+    minio_key = result.minio_object_name
+    try:
+        response = client.get_object(bucket_name, minio_key)
+        # 对文件名称进行处理
+        filename = result.filename
+        if not filename.endswith("." + result.file_suffix):
+            filename = filename + "." + result.file_suffix
+        encoded_filename = urllib.parse.quote(filename)
+        return StreamingResponse(
+            response,
+            media_type="application/octet-stream",
+            headers={
+                "Content-Disposition": f"attachment; filename*=UTF-8''{encoded_filename}"
+            }
+        )
+    except S3Error as err:
+        raise HTTPException(status_code=500, detail=str(err))
+    except Exception as err:
+        raise HTTPException(status_code=500, detail=str(err))
+
+
 
 
 

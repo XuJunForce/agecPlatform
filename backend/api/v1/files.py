@@ -1,4 +1,4 @@
-from services.fileStream import upload_file_bucket, get_table_data, delete_file
+from services.fileStream import upload_file_bucket, get_table_data, delete_file, download_file
 from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile, File
 from models.filesAbstract import FilesAbstract, EvalType
 from services.dbOperate import db_get_session
@@ -29,7 +29,7 @@ async def upload_file(
         file_size = len(file_content)  
 
         # 2. 获取文件名和后缀
-        filename = file.filename
+        filename = object_name
         file_suffix = filename.split(".")[-1].lower() if "." in filename else file_type.lower()
 
         # 3. 下载文件到本地的tmp目录中
@@ -92,6 +92,7 @@ async def upload_file(
             "id": db_file.id,
             "filename": db_file.filename,
             "minio_object_name": db_file.minio_object_name,
+            "file_suffix":db_file.file_suffix,
             "upload_time": db_file.upload_time,
             "status": "success"
         }
@@ -172,30 +173,11 @@ async def delete_dataset_file(
         "message":f"文件成功{file_name}删除"
     }
 
+@router.get("/download")
+async def download_eva_file(
+        file_id: int,
+        session: Session = Depends(db_get_session)
+):
+    return download_file(file_id, session)
 
 
-
-#
-#
-# # 3. 中转代理下载接口 (占位实现)
-# @router.get("/{file_id}/download")
-# async def download_file(
-#     file_id: int,
-#     session: Session = Depends(get_session)
-# ):
-#     db_file = session.get(FilesAbstract, file_id)
-#     if not db_file:
-#         raise HTTPException(status_code=404, detail="文件记录不存在")
-#
-#     # TODO: 实际从您的 MinIO 读取文件流
-#     # file_data = minio_client.get_object(db_file.minio_key)
-#
-#     # 模拟返回一个文本流文件
-#     fake_content = f"Filename: {db_file.filename}\nType: {db_file.file_type}\nRow count: {db_file.row_num}"
-#     file_stream = io.BytesIO(fake_content.encode("utf-8"))
-#
-#     return StreamingResponse(
-#         file_stream,
-#         media_type="application/octet-stream",
-#         headers={"Content-Disposition": f"attachment; filename={db_file.filename}"}
-#     )
