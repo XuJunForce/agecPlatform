@@ -18,8 +18,8 @@ class FilesAbstract(SQLModel, table=True):
     # 文件名称
     filename: str = Field(max_length=256)
 
-    # 文件类型(目前只保留excel,csv)
-    file_type: str = Field(max_length = 32)
+    # 文件后缀(目前只支持excel,csv)
+    file_suffix: str = Field(max_length = 32)
 
     # 文件所有者
     owner: str = Field(max_length=64)
@@ -35,7 +35,6 @@ class FilesAbstract(SQLModel, table=True):
 
     # 文件上传时间
     upload_time: datetime = Field(default_factory=lambda: datetime.now())
-
 
 
 

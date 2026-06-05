@@ -1,7 +1,7 @@
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api";
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
 
 export const apiEndpoints = {
-  evaluationFiles: `${API_BASE_URL}/evaluation-files`,
+  evaluationFiles: `${API_BASE_URL}/files`,
   prompts: `${API_BASE_URL}/prompts`,
   systemAssessments: `${API_BASE_URL}/system-assessments`,
   modelAssessments: `${API_BASE_URL}/model-assessments`,
@@ -18,7 +18,7 @@ export async function requestJson(path, options = {}) {
     ...options,
   });
 
-  if(!response.ok) {
+  if (!response.ok) {
     throw new Error(`Request failed:${response.statusText}`);
   }
 
@@ -28,13 +28,12 @@ export async function requestJson(path, options = {}) {
 export async function fetchEvaluationFiles(filters = {}) {
   const query = new URLSearchParams();
   if (filters.filename) query.append("filename", filters.filename);
-  if (filters.file_type) query.append("file_type", filters.file_type);
+  if (filters.file_suffix) query.append("file_suffix", filters.file_suffix);
   if (filters.owner) query.append("owner", filters.owner);
   if (filters.eval_type) query.append("eval_type", filters.eval_type);
   if (filters.page) query.append("page", filters.page);
   if (filters.limit) query.append("limit", filters.limit);
-
-  return requestJson(`/evaluation-files?${query.toString()}`);
+  return requestJson(`/getFileAbstracts?${query.toString()}`);
 }
 
 export function getDownloadUrl(id) {

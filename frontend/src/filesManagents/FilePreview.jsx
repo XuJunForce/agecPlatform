@@ -8,7 +8,7 @@ function FilePreview() {
 
   return (
     <div className="neobrutal-card" style={{ padding: "40px", margin: "20px" }}>
-      <button 
+      <button
         onClick={() => navigate("/")}
         className="pagination-btn"
         style={{

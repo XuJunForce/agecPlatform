@@ -202,7 +202,7 @@ button {
   padding: 14px 16px;
 }
 
-.api-summary div + div {
+.api-summary div+div {
   border-top: 2px solid rgba(32, 32, 32, 0.25);
 }
 
@@ -534,26 +534,41 @@ button {
   border-color: var(--accent);
 }
 
-.files-table-container {
+.neobrutal-table-container {
+  width: 100%;
   margin-top: 10px;
-  overflow-x: auto;
+  overflow: hidden;
+  background: var(--panel);
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 6px 6px 0px var(--ink);
 }
 
 .neobrutal-table {
   width: 100%;
   border-collapse: collapse;
-  border: 3px solid var(--ink);
-  border-radius: 12px;
-  overflow: hidden;
   background: #ffffff;
 }
 
 .neobrutal-table th,
 .neobrutal-table td {
-  border: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  border-right: 2px solid var(--ink);
   padding: 14px 16px;
   text-align: left;
   font-weight: 700;
+  vertical-align: middle;
+}
+
+/* Remove right border on the last column */
+.neobrutal-table th:last-child,
+.neobrutal-table td:last-child {
+  border-right: none;
+}
+
+/* Remove bottom border on the last row */
+.neobrutal-table tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .neobrutal-table th {
@@ -636,9 +651,8 @@ button {
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
 }
-
-
