@@ -203,9 +203,14 @@
   }
 }
 
-.action-btn.delete-btn:hover {
-  background: #ffdede;
-  color: #c92a2a;
-  border-color: #c92a2a;
+.action-btn.delete-btn {
+  background: #ff5c5c;
+  color: #ffffff;
 }
+
+.action-btn.delete-btn:hover {
+  background: #e04848;
+  color: #ffffff;
+}
+
 

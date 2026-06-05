@@ -16,7 +16,7 @@ function FilesTable({ files, onPreview, onDelete, formatSize }) {
             <th>行数</th>
             <th style={{ width: "80px", textAlign: "center" }}>预览</th>
             <th style={{ width: "80px", textAlign: "center" }}>下载</th>
-            <th style={{ width: "80px", textAlign: "center" }}>删除</th>
+            <th style={{ width: "80px", textAlign: "center" }}></th>
           </tr>
         </thead>
         <tbody>
