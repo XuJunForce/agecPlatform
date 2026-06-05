@@ -1,0 +1,81 @@
+.status-text {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  color: #0b5f5f;
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.api-summary {
+  min-width: 280px;
+  margin: 0;
+  border: 2px solid rgba(32, 32, 32, 0.7);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.api-summary div {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+}
+
+.api-summary div+div {
+  border-top: 2px solid rgba(32, 32, 32, 0.25);
+}
+
+.api-summary dt {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.api-summary dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.content-surface {
+  display: grid;
+  flex-grow: 1;
+  min-height: 360px;
+  place-items: center;
+  border: 2px dashed rgba(32, 32, 32, 0.36);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(460px, 100%);
+  padding: 28px;
+  text-align: center;
+}
+
+.empty-state svg {
+  width: 44px;
+  height: 44px;
+  color: var(--accent);
+}
+
+.empty-state h2 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0;
+}
+
+.empty-state p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+}

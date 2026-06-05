@@ -1,0 +1,10 @@
+:root {
+  --ink: #202020;
+  --paper: #fffdf9;
+  --panel: #ffffff;
+  --line: 3px;
+  --sidebar: 260px;
+  --accent: #198c8c;
+  --accent-soft: #d9f1ed;
+  --muted: #6a6f72;
+}
