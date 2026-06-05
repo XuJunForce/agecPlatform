@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { Routes, Route, NavLink, useLocation } from "react-router-dom";
 import { API_BASE_URL, apiEndpoints } from "./api.js";
-import FilesView from "./filesManagents/FilesView.jsx";
+import FilesView from "./filesManagents/FilesAbstract.jsx";
 import UploadFiles from "./filesManagents/UploadFiles.jsx";
 import FilePreview from "./filesManagents/FilePreview.jsx";
 import PromptsView from "./promptManagements/PromptsView.jsx";
@@ -67,19 +67,19 @@ const navItems = [
 
 function App() {
   const location = useLocation();
-  // useMemo函数的使用方式。如果[location.pathname]没有
+  // 只有当 location.pathname 发生变化时，才重新执行 useMemo 里面的函数，重新计算 activeItem
   const activeItem = useMemo(() => {
     return navItems.find((item) => item.path === location.pathname) || navItems[0];
   }, [location.pathname]);
 
   return (
-    <main className="app-frame" aria-label="评测系统工作台">
-      <aside className="sidebar" aria-label="侧边栏导航">
-        <section className="profile" aria-label="agecMascot">
+    <main className="app-frame" >
+      <aside className="sidebar">
+        <section className="profile" >
           <img src="../assets/webIcon.png" alt="agecMascot" />
         </section>
 
-        <nav className="navigation" aria-label="评测功能">
+        <nav className="navigation" >
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
@@ -88,7 +88,7 @@ function App() {
                 key={item.id}
                 to={item.path}
               >
-                <Icon aria-hidden="true" />
+                <Icon />
                 <span>{item.label}</span>
               </NavLink>
             );
@@ -96,25 +96,7 @@ function App() {
         </nav>
       </aside>
 
-      <section className="main-panel" aria-label="主内容区域">
-        <header className="workspace-header">
-          <div>
-            <p className="status-text">后端接入就绪</p>
-            <h1>{activeItem.label}</h1>
-            <p>{activeItem.description}</p>
-          </div>
-          <dl className="api-summary" aria-label="接口配置">
-            <div>
-              <dt>API Base</dt>
-              <dd>{API_BASE_URL}</dd>
-            </div>
-            <div>
-              <dt>当前端点</dt>
-              <dd>{activeItem.endpoint}</dd>
-            </div>
-          </dl>
-        </header>
-
+      <section className="main-panel" >
         <div className="workspace-body">
           <Routes>
             {navItems.map((item) => {
