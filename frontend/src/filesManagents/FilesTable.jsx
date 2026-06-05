@@ -1,8 +1,8 @@
 import React from "react";
-import { Eye, Download } from "lucide-react";
+import { Eye, Download, Trash2 } from "lucide-react";
 import { getDownloadUrl } from "../api";
 
-function FilesTable({ files, onPreview, formatSize }) {
+function FilesTable({ files, onPreview, onDelete, formatSize }) {
   return (
     <div className="neobrutal-table-container">
       <table className="neobrutal-table">
@@ -16,6 +16,7 @@ function FilesTable({ files, onPreview, formatSize }) {
             <th>行数</th>
             <th style={{ width: "80px", textAlign: "center" }}>预览</th>
             <th style={{ width: "80px", textAlign: "center" }}>下载</th>
+            <th style={{ width: "80px", textAlign: "center" }}>删除</th>
           </tr>
         </thead>
         <tbody>
@@ -48,6 +49,16 @@ function FilesTable({ files, onPreview, formatSize }) {
                 >
                   <Download size={18} />
                 </a>
+              </td>
+              <td style={{ textAlign: "center" }}>
+                <button
+                  className="action-btn delete-btn"
+                  title="删除"
+                  onClick={() => onDelete(file.id, file.filename)}
+                  aria-label={`删除文件 ${file.filename}`}
+                >
+                  <Trash2 size={18} />
+                </button>
               </td>
             </tr>
           ))}
