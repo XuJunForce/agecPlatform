@@ -1,6 +1,5 @@
+from services.fileStream import upload_file_bucket, get_table_data, delete_file
 from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile, File
-from services.fileStream import upload_file_bucket, client, get_table_data
-from fastapi.responses import StreamingResponse
 from models.filesAbstract import FilesAbstract, EvalType
 from services.dbOperate import db_get_session
 from sqlmodel import Session, select, func
@@ -161,6 +160,18 @@ async def list_files(
         "limit": limit,
         "total_pages": total_pages
     }
+
+@router.delete("/deleteFile")
+async def delete_dataset_file(
+        file_id:int,
+        session: Session = Depends(db_get_session)
+):
+    file_name = delete_file(file_id, session)
+    return {
+        "status":"success",
+        "message":f"文件成功{file_name}删除"
+    }
+
 
 
 

@@ -121,5 +121,40 @@ def get_table_data(
         "rows": rows,
     }
 
+
+def delete_file(
+        file_id:int,
+        session:Session,
+):
+    bucket_name = "eva-files"
+    statement = select(FilesAbstract).where(FilesAbstract.id == file_id)
+    result = session.exec(statement).one_or_none()
+    if not result:
+        raise HTTPException(status_code=404, detail="无当前数据保留")
+    minio_key = result.minio_object_name
+    if not minio_key:
+        raise HTTPException(500, detail="无法找到原始文件")
+
+    # 优先删除存储桶中的文件
+    try:
+        client.remove_object(bucket_name, minio_key)
+    except S3Error as err:
+        raise HTTPException(status_code=500, detail=str(err))
+    except Exception as err:
+        raise HTTPException(status_code=500, detail=str(err))
+
+    try:
+        session.delete(result)
+        session.commit()
+    except Exception as err:
+        session.rollback()
+        raise HTTPException(status_code=500, detail=str(err))
+
+    return result.filename
+
+# 未完全实现
 def download_file(object_name, local_file_path=""):
     client.fget_object(bucket_name, object_name, local_file_path)
+
+
+
